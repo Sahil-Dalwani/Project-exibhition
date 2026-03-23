@@ -1,0 +1,157 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HealthDash — Sugar Monitor & Chat</title>
+
+ 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">HD</div>
+        <div>
+          <h1>HealthDash</h1>
+          <div class="sub">Sugar monitoring • Monthly analysis • Quick medical help</div>
+        </div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:12px;align-items:center">
+        <div class="muted">Local storage sync • Demo</div>
+        <button id="logoutBtn" class="btn" style="padding:6px 10px">Logout</button>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <!-- Calendar -->
+      <div class="card calendar" id="calendarCard" aria-label="Calendar">
+        <div class="monthBar">
+          <button id="prevMonth">◀</button>
+          <div class="monthLabel" id="monthLabel">Month</div>
+          <button id="nextMonth">▶</button>
+        </div>
+        <div class="weekdays">
+          <div>Sun</div><div>Mon</div><div>Tue</div>
+          <div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div class="days" id="daysGrid"></div>
+      </div>
+
+      <!-- Quick Add -->
+      <div class="card" id="quickAddCard">
+        <h3>Quick sugar entry</h3>
+        <form id="quickForm">
+          <label>Value (mg/dL)</label>
+          <input id="quickValue" type="number" min="10" max="700" required>
+          <label>Time</label>
+          <input id="quickTime" type="time" required>
+          <button class="btn" type="submit">Add</button>
+          <button type="button" id="useToday" class="btn-secondary">Use current time</button>
+        </form>
+      </div>
+
+      <!-- Diabetes Prediction -->
+      <div class="card" id="diabetesPredictionCard">
+        <h3>Diabetes Risk Assessment</h3>
+        <form id="predictionForm">
+          <label>Pregnancies</label>
+          <input id="pregnancies" type="number" min="0" max="20" required>
+          
+          <label>Glucose (mg/dL)</label>
+          <input id="glucose" type="number" min="0" max="300" required>
+          
+          <label>Blood Pressure (mmHg)</label>
+          <input id="bloodPressure" type="number" min="0" max="150" required>
+          
+          <label>Skin Thickness (mm)</label>
+          <input id="skinThickness" type="number" min="0" max="100" required>
+          
+          <label>Insulin (μU/mL)</label>
+          <input id="insulin" type="number" min="0" max="850" required>
+          
+          <label>BMI</label>
+          <input id="bmi" type="number" min="0" max="70" step="0.1" required>
+          
+          <label>Diabetes Pedigree Function</label>
+          <input id="pedigree" type="number" min="0" max="3" step="0.001" required>
+          
+          <label>Age</label>
+          <input id="age" type="number" min="0" max="120" required>
+          
+          <button class="btn" type="submit">Check Risk</button>
+        </form>
+        <div id="predictionResult" style="margin-top: 16px; padding: 12px; border-radius: 8px; display: none;"></div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main>
+      <div class="mainGrid">
+        <!-- Dashboard -->
+        <div class="card panel">
+          <h2>Dashboard</h2>
+          <div class="stats">
+            <div class="stat">
+              <h3>Daily avg</h3>
+              <p id="dailyAvg">—</p>
+            </div>
+            <div class="stat">
+              <h3>Monthly avg</h3>
+              <p id="monthAvg">—</p>
+            </div>
+            <div class="stat">
+              <h3>Entries</h3>
+              <p id="entryCount">0</p>
+            </div>
+          </div>
+          <div class="chartWrap">
+            <canvas id="monthChart"></canvas>
+          </div>
+          <h3>Selected date readings</h3>
+          <div id="entriesList">Pick a date from calendar</div>
+        </div>
+
+        <div class="card panel">
+          <h3>Health Chat</h3>
+          <div class="chat">
+            <div class="messages" id="messages"></div>
+            <div class="chat-input-container">
+              <input id="chatInput" type="text" placeholder="Ask about flu, cold, diabetes...">
+              <button id="sendBtn" class="btn">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card panel faq">
+          <h3>FAQs</h3>
+          <div class="q" data-id="q1"><strong>What is a normal fasting sugar?</strong></div>
+          <div class="a" data-id="a1">70–99 mg/dL is typical, but follow doctor advice.</div>
+
+          <div class="q" data-id="q2"><strong>What to do for flu?</strong></div>
+          <div class="a" data-id="a2">Rest, hydrate, use meds if needed, consult doctor if worse.</div>
+
+          <div class="q" data-id="q3"><strong>How to treat cold?</strong></div>
+          <div class="a" data-id="a3">Fluids, rest, saline sprays, OTC relief.</div>
+
+          <div class="q" data-id="q4"><strong>Is high sugar urgent?</strong></div>
+          <div class="a" data-id="a4">>300 mg/dL with symptoms = urgent care needed.</div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>Demo only — not medical advice. Consult a healthcare provider.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html> html

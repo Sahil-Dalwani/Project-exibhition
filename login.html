@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login - HealthDash</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .login-container {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg);
+    }
+    .login-card {
+      background: var(--card);
+      padding: 30px;
+      border-radius: var(--radius);
+      width: 340px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .login-card h2 { 
+      margin-bottom: 24px; 
+      color: var(--text);
+      font-weight: 600;
+    }
+    .login-card input {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      font-family: inherit;
+      transition: var(--transition);
+    }
+    .login-card input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.2);
+    }
+    .login-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .login-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+    .demo-credentials {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <h2>HealthDash Login</h2>
+      <form id="loginForm">
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+      <div class="demo-credentials">
+        <p>Demo credentials:</p>
+        <p>Username: <strong>demo</strong></p>
+        <p>Password: <strong>password</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').onsubmit = function(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      
+      // Simple demo authentication
+      if (username === 'demo' && password === 'password') {
+        // Set authentication data with expiry
+        const authData = {
+          isLoggedIn: true,
+          username: username,
+          expiry: Date.now() + (24 * 60 * 60 * 1000) // 24 hours from now
+        };
+        
+        localStorage.setItem('healthdash_auth', JSON.stringify(authData));
+        window.location.href = 'index.html';
+      } else {
+        alert('Invalid credentials. Use demo/password');
+      }
+    };
+
+    // Auto-fill demo credentials for convenience
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('username').value = 'demo';
+      document.getElementById('password').value = 'password';
+    });
+  </script>
+</body>
+</html>
